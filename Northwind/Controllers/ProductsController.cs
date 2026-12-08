@@ -18,7 +18,7 @@ public class ProductsController : Controller
     public ProductsController(IConfiguration config)
     {
         baseUrl = config.GetValue<string>("BaseUrl");
-        appJson = config.GetValue<string>("AppJson");
+        appJson = config.GetValue<string>("AppJson");   
     }
 
     private void ConfigClient(HttpClient client)
@@ -28,7 +28,7 @@ public class ProductsController : Controller
         client.BaseAddress = new Uri(baseUrl);
     }
 
-    public async void GetCategoriesAsync() 
+    public async Task GetCategoriesAsync() 
     {
         try
         {
@@ -61,7 +61,7 @@ public class ProductsController : Controller
     // GET: ProductsController
     public async Task<ActionResult> Index(int categoryId = 1)
     {
-        GetCategoriesAsync();
+        await GetCategoriesAsync();
         if (ViewBag.ErrorMessage != null)
         {
             return View("Error", new ErrorViewModel());
