@@ -37,7 +37,7 @@ public class ProductsController : Controller
             using (var client = new HttpClient())
             {
                 ConfigClient(client);
-                var response = await client.GetAsync("categories");
+                var response = await client.GetAsync("/api/categories");
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -73,7 +73,7 @@ public class ProductsController : Controller
             using (var client = new HttpClient())
             {
                 ConfigClient(client);
-                var response = await client.GetAsync("products/bycategory/" + categoryId);
+                var response = await client.GetAsync("/api/products/bycategory/" + categoryId);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -107,7 +107,7 @@ public class ProductsController : Controller
             using (var client = new HttpClient())
             {
                 ConfigClient(client);
-                var response = await client.GetAsync("products/" + id);
+                var response = await client.GetAsync("/api/products/" + id);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -126,7 +126,7 @@ public class ProductsController : Controller
                     using (var clientC = new HttpClient())
                     {
                         ConfigClient(clientC);
-                        var responseC = await clientC.GetAsync("categories");
+                        var responseC = await clientC.GetAsync("/api/categories");
 
                         if (response.IsSuccessStatusCode)
                         {
