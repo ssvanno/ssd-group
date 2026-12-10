@@ -3,6 +3,8 @@
 
 // Write your JavaScript code.
 
+// site.js
+
 const categorySelect = document.querySelector("[data-product-category]");
 
 if (categorySelect) {
