@@ -28,7 +28,7 @@ public class ProductsController : Controller
         client.BaseAddress = new Uri(baseUrl);
     }
 
-    public async Task GetCategoriesAsync() 
+    private async Task GetCategoriesAsync(int categoryId)
     {
         try
         {
@@ -49,7 +49,11 @@ public class ProductsController : Controller
                     ViewBag.ErrorMessage = response.StatusCode.ToString();
                 }
             }
-            ViewBag.Categories = new SelectList(categories, nameof(Category.categoryId), nameof(Category.categoryName));
+        ViewBag.Categories = new SelectList(
+            categories,
+            nameof(Category.categoryId),
+            nameof(Category.categoryName),
+            categoryId);
         }
         catch (Exception ex)
         {
@@ -61,7 +65,8 @@ public class ProductsController : Controller
     // GET: ProductsController
     public async Task<ActionResult> Index(int categoryId = 1)
     {
-        await GetCategoriesAsync();
+        Console.WriteLine("categoryId: " + categoryId);
+        await GetCategoriesAsync(categoryId);
         if (ViewBag.ErrorMessage != null)
         {
             return View("Error", new ErrorViewModel());

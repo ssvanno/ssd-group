@@ -2,3 +2,11 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 // Write your JavaScript code.
+
+const categorySelect = document.querySelector("[data-product-category]");
+
+if (categorySelect) {
+    categorySelect.addEventListener("change", () => {
+        categorySelect.form.submit();
+    });
+}
