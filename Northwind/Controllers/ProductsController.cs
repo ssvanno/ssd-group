@@ -14,11 +14,13 @@ public class ProductsController : Controller
 {
     private readonly string baseUrl;
     private readonly string appJson;
+    private readonly string apiKey;
 
     public ProductsController(IConfiguration config)
     {
         baseUrl = config.GetValue<string>("BaseUrl");
-        appJson = config.GetValue<string>("AppJson");   
+        appJson = config.GetValue<string>("AppJson");
+        apiKey = config.GetValue<string>("ApiKey");   
     }
 
     private void ConfigClient(HttpClient client)
@@ -26,6 +28,7 @@ public class ProductsController : Controller
         client.DefaultRequestHeaders.Accept.Clear();
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(appJson));
         client.BaseAddress = new Uri(baseUrl);
+        client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
     }
 
     private async Task GetCategoriesAsync(int categoryId)

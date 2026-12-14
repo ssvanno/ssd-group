@@ -10,6 +10,7 @@ using NorthwindAPI.Models;
 
 namespace NorthwindAPI.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
